@@ -1,0 +1,19 @@
+# Weekly email security check for the domains you look after.
+# Put this in .github/workflows/ of a private repo with examples/domains.txt next to it.
+name: email-security
+on:
+  schedule:
+    - cron: "0 1 * * 1"   # Mondays 01:00 UTC
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: curl -fsSLO https://raw.githubusercontent.com/goutham-valugula/mail-auth-check/main/mail_auth_check.py
+      - run: python mail_auth_check.py -f domains.txt --fail-on high > report.md
+      - if: always()
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
