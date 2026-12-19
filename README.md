@@ -32,7 +32,7 @@ Every finding has a severity and a fix. Each domain gets a score out of 100 and 
 ```text
 $ python3 mail_auth_check.py example.com --dkim-selector s1
 
-## example.com: grade C (62/100)
+## example.com: grade C (71/100)
 
 - MX: 10 mx1.mail.example.net
 - SPF: `v=spf1 include:_spf.mail.example.net ?all`
