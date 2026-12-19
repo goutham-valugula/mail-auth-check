@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mail-auth-check: free SPF, DKIM and DMARC checker for any domain</title>
+<meta name="description" content="Free, open-source email security checker. Grades a domain&#x27;s SPF, DKIM, DMARC, MTA-STS and TLS-RPT records from A to F and explains every fix in plain English. One Python file, no sign-up.">
+<meta name="keywords" content="SPF checker, DMARC checker, DKIM checker, email security, MTA-STS, TLS-RPT, email spoofing, domain security, DNS email records, open source">
+<meta name="author" content="Goutham Valugula">
+<link rel="canonical" href="https://goutham-valugula.github.io/mail-auth-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="mail-auth-check: free SPF, DKIM and DMARC checker for any domain">
+<meta property="og:description" content="Free, open-source email security checker. Grades a domain&#x27;s SPF, DKIM, DMARC, MTA-STS and TLS-RPT records from A to F and explains every fix in plain English. One Python file, no sign-up.">
+<meta property="og:url" content="https://goutham-valugula.github.io/mail-auth-check/">
+<meta property="og:image" content="https://goutham-valugula.github.io/mail-auth-check/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mail-auth-check: free SPF, DKIM and DMARC checker for any domain">
+<meta name="twitter:description" content="Free, open-source email security checker. Grades a domain&#x27;s SPF, DKIM, DMARC, MTA-STS and TLS-RPT records from A to F and explains every fix in plain English. One Python file, no sign-up.">
+<meta name="twitter:image" content="https://goutham-valugula.github.io/mail-auth-check/og.png">
+<meta name="theme-color" content="#5ee7c8">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "mail-auth-check", "description": "Free, open-source email security checker. Grades a domain's SPF, DKIM, DMARC, MTA-STS and TLS-RPT records from A to F and explains every fix in plain English. One Python file, no sign-up.", "applicationCategory": "SecurityApplication", "operatingSystem": "Linux, macOS, Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT", "url": "https://goutham-valugula.github.io/mail-auth-check/", "codeRepository": "https://github.com/goutham-valugula/mail-auth-check", "author": {"@type": "Person", "name": "Goutham Valugula", "url": "https://github.com/goutham-valugula"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is open source under the MIT license, free for personal and commercial use."}}, {"@type": "Question", "name": "Does it send email or log in to my mail server?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only reads public DNS records and the public MTA-STS policy file."}}, {"@type": "Question", "name": "Why can't it find my DKIM key?", "acceptedAnswer": {"@type": "Answer", "text": "DNS cannot list DKIM selectors, so it tries common names. Find yours in the s= value of the DKIM-Signature header of any email you sent, then pass it with --dkim-selector."}}, {"@type": "Question", "name": "Can I check many domains?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Put one domain per line in a file and run it with -f. It can also run weekly in GitHub Actions and email you when something breaks."}}]}</script>
+<style>
+:root{--bg:#0c1428;--accent:#5ee7c8;--accent2:#4fb3ff;--text:#eef1fb;--muted:#b9c0d8;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent)}main{max-width:980px;margin:0 auto;padding:32px 20px 60px}
+.hero img{width:100%;height:auto;border-radius:24px;display:block}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:32px 0 12px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#111}.btn.ghost{border:1px solid var(--line);color:var(--text)}
+pre{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;font-size:14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+h2{margin-top:48px;font-size:26px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+footer{margin-top:56px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><img src="banner.svg" alt="mail-auth-check: free SPF, DKIM and DMARC checker for any domain" width="1200" height="340"></div>
+<h1>Check SPF, DKIM and DMARC for any domain, in one command</h1>
+<p class="lead">Find out whether someone can send email pretending to be you. mail-auth-check grades your domain&#x27;s email security records and tells you exactly what to fix, for one domain or a hundred.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/goutham-valugula/mail-auth-check">View on GitHub</a><a class="btn ghost" href="https://github.com/goutham-valugula/mail-auth-check#quick-start">Quick start</a></div>
+<h2>Try it in 30 seconds</h2>
+<pre><code>curl -O https://raw.githubusercontent.com/goutham-valugula/mail-auth-check/main/mail_auth_check.py
+python3 mail_auth_check.py yourdomain.com</code></pre>
+<p>One Python file, no dependencies, no account. It only reads public DNS records and never sends email.</p>
+<h2>Why it matters</h2>
+<p>Anyone can send an email that says it comes from your domain. Three DNS records, SPF, DKIM and DMARC, decide whether Gmail, Outlook and everyone else believe it.</p><p>Gmail, Yahoo and Outlook.com now require high-volume senders to have all three. Without them, invoices can land in spam and scammers can send convincing payment requests in your name. Most small businesses have never checked.</p>
+<h2>What it checks</h2>
+<div class="grid">
+<div class="card"><h3>SPF</h3><p>Missing or duplicate records, weak endings like +all or ?all, and the 10-lookup limit, following every include.</p></div>
+<div class="card"><h3>DMARC</h3><p>Whether spoofed mail is rejected, quarantined or still delivered, plus subdomain protection and reporting.</p></div>
+<div class="card"><h3>DKIM</h3><p>Signing keys for your selectors, key strength, revoked keys and test mode.</p></div>
+<div class="card"><h3>MTA-STS and TLS-RPT</h3><p>Whether mail to you must travel encrypted, and whether you hear about failures.</p></div>
+<div class="card"><h3>Grades A to F</h3><p>A score out of 100 for each domain, so you can compare clients or track progress.</p></div>
+<div class="card"><h3>Plain-English fixes</h3><p>Every finding comes with the change to make, ready to hand to whoever runs your DNS.</p></div>
+</div>
+<h2>Example report</h2>
+<pre><code>## example.com: grade C (71/100)
+
+| Severity | Area  | Finding                                              |
+|----------|-------|------------------------------------------------------|
+| medium   | SPF   | SPF ends in ?all (neutral), which gives no protection |
+| medium   | DMARC | DMARC is monitoring only (p=none)                    |
+| low      | DKIM  | Selector s1 uses a 1024-bit RSA key                  |</code></pre>
+<h2>Questions</h2>
+<details><summary>Is it free?</summary><p>Yes. It is open source under the MIT license, free for personal and commercial use.</p></details>
+<details><summary>Does it send email or log in to my mail server?</summary><p>No. It only reads public DNS records and the public MTA-STS policy file.</p></details>
+<details><summary>Why can&#x27;t it find my DKIM key?</summary><p>DNS cannot list DKIM selectors, so it tries common names. Find yours in the s= value of the DKIM-Signature header of any email you sent, then pass it with --dkim-selector.</p></details>
+<details><summary>Can I check many domains?</summary><p>Yes. Put one domain per line in a file and run it with -f. It can also run weekly in GitHub Actions and email you when something breaks.</p></details>
+<footer>Open source under the MIT license · Built by <a href="https://github.com/goutham-valugula">Goutham Valugula (Gautix)</a> · <a href="https://github.com/goutham-valugula/mail-auth-check">Source on GitHub</a></footer>
+</main>
+</body>
+</html>

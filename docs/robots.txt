@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://goutham-valugula.github.io/mail-auth-check/sitemap.xml
